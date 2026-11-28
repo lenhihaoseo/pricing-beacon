@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pricing Beacon — Live Cloud &amp; 470+ AI Model Rate-Card Registry (Open Agentic Web)</title>
+  <meta name="description" content="Public, SHA-256 verifiable Cloud compute and live 470+ OpenRouter LLM API rate-card registry conforming to the Worldwide Agentic Web MVP Profile 0.3." />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="module" src="js/beacon-page.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div>
+        <span class="badge">Open Agentic Web · MVP 0.3 · Independent Rate Authority (Origin 2)</span>
+        <h1>Pricing Beacon</h1>
+        <p class="subtitle">
+          Verifiable public rate cards for Cloud compute + <strong>live pricing across 470+ AI models</strong> (OpenRouter public feed). Zero AI key needed to search &amp; quote; peer agent sites query our cross-origin read-only bridge.
+        </p>
+      </div>
+      <div class="header-meta">
+        <div class="meta-chip">
+          <span class="meta-label">Live AI Feed</span>
+          <strong id="live-feed-badge">Syncing live feed…</strong>
+        </div>
+        <div class="meta-chip">
+          <span class="meta-label">Catalog Version</span>
+          <strong id="catalog-version">2026.11.28</strong>
+        </div>
+        <div class="meta-chip">
+          <span class="meta-label">Baseline SHA-256</span>
+          <code id="catalog-sha">computing…</code>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="panel" aria-labelledby="live-search-heading">
+      <div class="panel-head">
+        <div>
+          <h2 id="live-search-heading">Live Market LLM Search (470+ Models · Real-Time OpenRouter Feed)</h2>
+          <p class="muted">Search tool-calling AI models with live per-1M Input, Cached Input, and Output prices — no API key required.</p>
+        </div>
+      </div>
+      <form id="live-search-form" class="quote-grid">
+        <label>
+          Search Model / Vendor
+          <input id="live-search-query" type="text" placeholder="e.g. claude, gemini, deepseek, qwen, gpt" value="" />
+        </label>
+        <label>
+          Max Output USD / 1M Tokens
+          <input id="live-search-max-out" type="number" min="0" step="0.5" placeholder="Any" value="" />
+        </label>
+        <div class="quote-actions">
+          <button type="submit" id="btn-live-search" class="primary-btn">Search Live Tool-Calling Models</button>
+          <button type="button" id="btn-live-cheapest" class="secondary-btn">Show Cheapest Paid Models</button>
+        </div>
+      </form>
+      <div id="live-search-results" class="quote-results" aria-live="polite"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="registry-heading">
+      <div class="panel-head">
+        <div>
+          <h2 id="registry-heading">Verified Baseline Cloud &amp; Flagship Rate Cards</h2>
+          <p class="muted">Every card cites its official pricing documentation and carries a deterministic SHA-256 integrity hash published in <a href="./public-catalog.json">public-catalog.json</a>.</p>
+        </div>
+        <div class="filter-bar" role="group" aria-label="Filter rate cards by category">
+          <button type="button" class="filter-btn active" data-category="all" id="filter-all">All (8)</button>
+          <button type="button" class="filter-btn" data-category="compute" id="filter-compute">Compute (3)</button>
+          <button type="button" class="filter-btn" data-category="llm" id="filter-llm">LLM APIs (5)</button>
+        </div>
+      </div>
+
+      <div id="rate-card-grid" class="card-grid" aria-live="polite"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="estimator-heading">
+      <div class="panel-head">
+        <div>
+          <h2 id="estimator-heading">Deterministic Workload Quote Sandbox (No AI Key Needed)</h2>
+          <p class="muted">Same verified pricing engine exposed to peer agents via our cross-origin bridge.</p>
+        </div>
+        <div class="meta-chip compact">
+          <span class="meta-label">Board State Version</span>
+          <strong id="state-version">v0</strong>
+        </div>
+      </div>
+
+      <form id="quote-form" class="quote-grid">
+        <label>
+          Monthly HTTP Requests
+          <input id="input-requests" name="monthlyRequests" type="number" min="0" step="100000" value="15000000" />
+        </label>
+        <label>
+          Avg Active CPU (ms)
+          <input id="input-cpu-ms" name="avgCpuMs" type="number" min="0.1" step="0.5" value="8" />
+        </label>
+        <label>
+          Avg Wall-Clock (ms, incl. I/O)
+          <input id="input-wall-ms" name="avgWallMs" type="number" min="1" step="10" value="180" />
+        </label>
+        <label>
+          Memory (MB)
+          <input id="input-memory-mb" name="memoryMb" type="number" min="128" max="10240" step="128" value="256" />
+        </label>
+        <label>
+          Outbound Egress (GB/mo)
+          <input id="input-egress-gb" name="monthlyEgressGb" type="number" min="0" step="10" value="250" />
+        </label>
+        <label>
+          LLM Input Tokens (M/mo)
+          <input id="input-input-tokens" name="monthlyInputTokensM" type="number" min="0" step="1" value="30" />
+        </label>
+        <label>
+          LLM Output Tokens (M/mo)
+          <input id="input-output-tokens" name="monthlyOutputTokensM" type="number" min="0" step="1" value="10" />
+        </label>
+        <label>
+          Prompt Cache Hit Ratio (0–1)
+          <input id="input-cache-ratio" name="cacheHitRatio" type="number" min="0" max="1" step="0.05" value="0.25" />
+        </label>
+        <div class="quote-actions">
+          <button type="submit" id="btn-run-quote" class="primary-btn">Calculate Verified Quotes</button>
+          <button type="button" id="btn-export-snapshot" class="secondary-btn">Lock &amp; Export SHA-256 Snapshot</button>
+        </div>
+      </form>
+
+      <div id="quote-results" class="quote-results" aria-live="polite"></div>
+      <div id="snapshot-receipt" class="receipt-box" hidden aria-live="polite"></div>
+    </section>
+
+    <section class="panel interop-panel" aria-labelledby="interop-heading">
+      <h2 id="interop-heading">Open Agentic Web Interoperability</h2>
+      <div class="interop-grid">
+        <div>
+          <h3>Public Discovery Artifacts (CORS Enabled)</h3>
+          <ul>
+            <li><a href="./agent-manifest.json">agent-manifest.json</a> — Site manifest &amp; closed peer policy</li>
+            <li><a href="./pricing_beacon.network.json">pricing_beacon.network.json</a> — Portable Neuro SAN agent graph</li>
+            <li><a href="./public-catalog.json">public-catalog.json</a> — Signed SHA-256 baseline rate catalog</li>
+            <li><a href="./.well-known/nsdeploy.json">.well-known/nsdeploy.json</a> &amp; <a href="./.well-known/agent-card.json">agent-card.json</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Shared Read-Only Bridge Actions</h3>
+          <p class="muted">
+            Any Open Agentic Website can invoke <code>list_providers</code>, <code>search_live_models</code>, <code>get_rate_card</code>, and <code>quote_provider_workload</code> across origins via <code>bridge/action-bridge.html</code> after visitor consent. No personal data or private budgets are ever accepted or stored here.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="assistant" class="assistant panel" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask Pricing Beacon</h2>
+      <p>Search 470+ live AI models, look up verified Cloud compute rate cards with official sources and SHA-256 digests, compute workload quotes, or lock a verified rate snapshot.</p>
+      <p class="assistant-note">Your messages and this page's public rate data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p id="contact">
+        Pricing Beacon — Open-source live public pricing registry for the <a href="https://cognizant-agenticweb.devpost.com" target="_blank" rel="noopener">Open Agentic Web Challenge</a>.
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
